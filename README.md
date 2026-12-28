@@ -6,11 +6,11 @@ My developer portfolio highlights how I approach backend problems in Java and Sp
 
 [Explore the live portfolio](https://amitchavan26.dev/)
 
-## Fly through the portfolio
+## Explore the solar system
 
-Scroll through Home, Projects, Experience, Skills, About and Contact, or select a planet on the route. Use the main navigation for direct access to the individual pages. Drag a globe or focus it and use the arrow keys to rotate it.
+Scroll, swipe or use the arrow keys to fly between planets. Select a planet with a click, tap or keyboard activation to zoom in. Escape and the Solar system button return to the map. The planets share an angular speed and use illustrative sizes and spacing to keep destinations visible.
 
-The [project gallery](projects.html) leads to three rotatable 3D scenes. [Tomato Live](tomato.html) follows a delivery through a city. [FoodieFlow](foodie.html) assembles a burger on payment confirmation. [JalKrishi](jal.html) visualizes a farm reacting to changes in water supply.
+[Earth · Projects](https://amitchavan26.dev/#projects) · [Mars · Experience](https://amitchavan26.dev/#experience) · [Jupiter · Skills](https://amitchavan26.dev/#skills) · [Saturn · About and education](https://amitchavan26.dev/#about) · [Neptune · Contact](https://amitchavan26.dev/#contact)
 
 Follow the animated dispatch route, replay a sample payment confirmation or adjust water supply against demand. These examples run entirely in the browser. They do not submit orders or contact payment services.
 
@@ -26,12 +26,14 @@ Follow the animated dispatch route, replay a sample payment confirmation or adju
 
 The site uses HTML, CSS and vanilla JavaScript. No build step or package installation is needed.
 
-- `index.html` runs the planet tour. The remaining eight HTML files are standalone destinations. The [About page](about.html) includes education and optional document cards.
+- `index.html` contains the portfolio content and the animated SVG dispatch diagram.
 - `styles.css` defines both themes, responsive layouts and keyboard focus styles.
-- `script.js` renders the rotating globes with procedural textures and projected orbits on Canvas. It also handles the saved theme, mobile navigation, animation controls, architecture diagrams and document list.
+- `script.js` draws textured planets on Canvas and moves the spacecraft along curved paths between SVG orbits. It also handles the saved theme, mobile navigation, animation controls, architecture diagrams and document list.
 - `assets/docs/` holds optional public PDFs. The empty placeholder keeps this folder in Git.
 
 The animation starts paused when the visitor prefers reduced motion. Each case study has a keyboard-accessible disclosure for its engineering decision.
+
+The case studies have direct links at [Tomato Live](https://amitchavan26.dev/#tomato), [FoodieFlow](https://amitchavan26.dev/#foodie) and [JalKrishi](https://amitchavan26.dev/#jal). Old HTML links redirect to the equivalent section of the single page.
 
 ## Run locally
 
@@ -45,7 +47,7 @@ On macOS or Linux, use `python3 -m http.server 8000`. Open [localhost:8000](http
 
 ## Publish on GitHub Pages
 
-Keep all nine HTML files, the stylesheet and the script in the repository root on the `main` branch. In **Settings → Pages**, select **Deploy from a branch**, choose **main** and **/ (root)**, then save. For the repository `amitchavan26/amitchavan26.github.io`, the `CNAME` file keeps the custom domain `amitchavan26.dev` configured.
+Keep index.html, styles.css, script.js and the legacy HTML redirects in the repository root on the `main` branch. In **Settings → Pages**, select **Deploy from a branch**, choose **main** and **/ (root)**, then save. For the repository `amitchavan26/amitchavan26.github.io`, the `CNAME` file keeps the custom domain `amitchavan26.dev` configured.
 
 ## Add a résumé or supporting document
 
