@@ -6,9 +6,11 @@ My developer portfolio highlights how I approach backend problems in Java and Sp
 
 [Explore the live portfolio](https://amitchavan26.dev/)
 
-## Explore the solar system
+## Follow the flight
 
-Scroll, swipe or use the arrow keys to fly between planets. Select a planet with a click, tap or keyboard activation to zoom in. Escape and the Solar system button return to the map. The planets share an angular speed and use illustrative sizes and spacing to keep destinations visible.
+Scroll from the Sun through five planets. The ship follows the scroll position, with each destination’s content just below the flight scene. The route links, adjacent planets and left or right arrow keys jump to a destination. Reduced motion or the pause button switches the scene in discrete steps.
+
+Select a project to expand its case study below the cards. All projects or Escape takes you back to the cards.
 
 [Earth · Projects](https://amitchavan26.dev/#projects) · [Mars · Experience](https://amitchavan26.dev/#experience) · [Jupiter · Skills](https://amitchavan26.dev/#skills) · [Saturn · About and education](https://amitchavan26.dev/#about) · [Neptune · Contact](https://amitchavan26.dev/#contact)
 
@@ -28,7 +30,7 @@ The site uses HTML, CSS and vanilla JavaScript. No build step or package install
 
 - `index.html` contains the portfolio content and the animated SVG dispatch diagram.
 - `styles.css` defines both themes, responsive layouts and keyboard focus styles.
-- `script.js` draws textured planets on Canvas and moves the spacecraft along curved paths between SVG orbits. It also handles the saved theme, mobile navigation, animation controls, architecture diagrams and document list.
+- `script.js` draws textured planets on Canvas and synchronizes the ship and planetary positions with the document scroll offset. It also handles the saved theme, mobile navigation, animation controls, architecture diagrams and document list.
 - `assets/docs/` holds optional public PDFs. The empty placeholder keeps this folder in Git.
 
 The animation starts paused when the visitor prefers reduced motion. Each case study has a keyboard-accessible disclosure for its engineering decision.

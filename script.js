@@ -28,7 +28,7 @@ function paint({layers,w,h,skyOnly}){
     const g=canvas.getContext('2d');
     const wide=w>h;
     canvas.width=w;canvas.height=h;
-    const a=wide?750:450,b=wide?450:750;
+    const a=wide?520:340,b=wide?310:510;
     const temp=typeof OffscreenCanvas!=='undefined'?new OffscreenCanvas(a,b):document.createElement('canvas');
     temp.width=a;temp.height=b;
     const ctx=temp.getContext('2d'),img=ctx.createImageData(a,b),data=img.data;
@@ -453,223 +453,132 @@ function initModels(root){
  return {start, stop(){cancelAnimationFrame(id);id=null;active=false;updateDispatch()}};
 }
 
-const buttons=Array.from(document.querySelectorAll('.planet'));
-const dialog=select('#world'),system=select('#system'),ship=select('.craft');
-const sections=[...document.querySelectorAll('.panel')];
-const names=['Earth','Mars','Jupiter','Saturn','Neptune'];
-const titles=['Projects','Experience','Skills','About','Contact','Tomato Live','FoodieFlow','JalKrishi AI'];
-const colors=['#79d5ff','#ff986f','#f6c58d','#ffe4ae','#82b1ff','#bda0ff','#ffae7c','#72dbb8'];
-const paths=sections.map(s=>s.dataset.view);
+const buttons=[select('#star'),...document.querySelectorAll('.planet')];
+const stops=[...document.querySelectorAll('.stop')];
+const nav=[...document.querySelectorAll('nav a')];
+const ship=select('.craft'), system=select('#system');
 const still=()=>document.body.classList.contains('still');
-const tau=2*Math.PI;
-const layers=[select('#sky'),select('#star canvas'),...buttons.map(b=>b.querySelector('canvas'))];
+const layers=[select('#sky'),...buttons.map(b=>b.querySelector('canvas'))];
 let worker;
-const dims=()=>({w:Math.min(2300,innerWidth),h:Math.min(1500,innerHeight)});
+const dims=()=>({w:Math.min(2300,innerWidth),h:Math.min(1500,system.clientHeight)});
 if(location.protocol!=='file:'&&layers[0].transferControlToOffscreen&&typeof Worker!=='undefined'){
   worker=new Worker(document.currentScript.src);
   const transfers=layers.map(l=>l.transferControlToOffscreen());
   worker.postMessage({layers:transfers,...dims()},transfers);
 }else paint({layers,...dims()});
 
-let width,height,cx,cy,unit,mobile,radii,angles;
-let clock=0,index=0,trip=null,entered=-1,busy=false,animation,activeModel;
-let last=performance.now(),hover=false;
-const coords=[],simulations=new Map();
-const star=select('#star');
-function layout(){
-  width=innerWidth;height=innerHeight;cx=width/2;cy=height*.478;
-  mobile=width<height*.88;
-  unit=mobile?Math.min(width*1.62,height*.87):Math.min(height,width*.736);
-  if(height<520)unit*=.86;
-  const rx=Math.min(width*.418,unit*(mobile?.276:.69));
-  const ry=Math.min(height*(.347),unit*(mobile?.47:.45));
-  const radiiScale=mobile?[.72,.64,.83,.91,.8]:[.68,.52,.85,1,.773];
-  angles=mobile?[219,313,6,158,76]:[211,290,343,142,62];
-  radii=buttons.map((_,i)=>[rx*radiiScale[i],ry*radiiScale[i]]);
-  star.style.cssText='--size:'+unit*(mobile?.15:.194)+'px;left:'+cx+'px;top:'+cy+'px';
-  select('#orbits').innerHTML=radii.map(([a,b])=>'<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+a+'" ry="'+b+'"/>').join('');
-  buttons.forEach((button,i)=>{
-    const size=Math.max(35,unit*(mobile?.88:1)*[.115,.083,.148,.123,.092][i]);
-    button.style.setProperty('--size',size+'px');button.style.setProperty('--tint',colors[i]);
-    coords[i]={size};
+const gallery=initModels(select('.view0'));
+const galleryObserver=new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting)gallery.start();else gallery.stop();
+},{rootMargin:"0px 0px 50px 0px"});
+galleryObserver.observe(select(".gates"));
+const cases=[...document.querySelectorAll('#projects .panel')].slice(1);
+const models=new Map();
+let expanded=null,active=-1;
+function expand(panel){
+  if(expanded===panel)return;
+  models.get(expanded)?.stop();
+  expanded=panel;
+  cases.forEach(c=>c.hidden=c!==panel);
+  if(panel){
+    if(!models.has(panel))models.set(panel,initModels(panel));
+    models.get(panel).start();
+  }
+}
+const map=select('#map');
+let heights=[],topSpace=0,w=0,h=0,diameter=0;
+function measure(){
+  topSpace=map.offsetHeight;
+  heights=stops.map(s=>s.offsetTop-topSpace);
+  w=system.clientWidth;h=system.clientHeight;
+  diameter=Math.min(w*.33,h*.60,310);
+  buttons.forEach((b,i)=>b.style.setProperty('--size',diameter*[1,1,.91,1,.86,1][i]+'px'));
+  render();
+}
+// Move the camera during the last viewport of each section, after longer text.
+function render(){
+  const y=Math.max(0,scrollY);
+  const span=Math.max(1,innerHeight-topSpace);
+  let pos=0;
+  for(let i=1;i<heights.length;i++){
+    const range=Math.min(span,heights[i]-heights[i-1]);
+    pos+=Math.min(1,Math.max(0,1-(heights[i]-y)/range));
+  }
+  const current=Math.round(pos);
+  if(current!==active){
+    active=current;
+    nav.forEach((a,i)=>i===current?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+    select('#prev').disabled=!current;
+    select('#next').disabled=current===5;
+  }
+  if(still())pos=current;
+  const cx=w/2,cy=h*.49,step=w*(w<650?.375:.355);
+  buttons.forEach((b,i)=>{
+    let distance=i-pos;
+    if(distance>3)distance-=6;
+    if(distance< -3)distance+=6;
+    const k=Math.min(1,Math.abs(distance));
+    b.style.visibility=Math.abs(distance)>1.7?'hidden':'visible';
+    b.style.transform='translate3d('+(cx+step*distance)+'px,'+(cy+h*.153*distance*distance)+'px,0) scale('+(1-.67*k)+')';
+    b.style.opacity=1-.27*k;
+    b.classList.toggle('near',k<.5);
   });
-  place();
+  const t=pos%1,arc=Math.sin(Math.PI*t);
+  const x=cx-diameter*.72+arc*step*.61;
+  const py=cy+diameter*(w<650?-.27:.22)-arc*diameter*(w<650?.34:.7);
+  ship.style.transform='translate3d('+x+'px,'+py+'px,0) translate(-73%,-50%) rotate('+( (w<650?18:-19)-arc*29+arc*t*96)+'deg)';
+  ship.classList.toggle('flying',arc>.04);
+  select('#sky').style.transform='translateX('+(-pos*2)+'%)';
 }
-function place(){
-  const tilt=clock*.009;
-  for(let i=0;i<5;i++){
-    // Synchronized angular speed keeps the five navigation targets apart.
-    const phase=angles[i]*tau/360+tilt;
-    const [a,b]=radii[i],p=coords[i],el=buttons[i];
-    p.x=cx+a*Math.cos(phase);p.y=cy+b*Math.sin(phase);
-    p.d=phase;
-    const room=height-p.y-p.size/2;
-    const above=(i<2 && p.y<cy-0.06*unit && p.y-p.size/2>(mobile?130:150)) || room<(mobile?107:height<520?60:131);
-    const pad=(mobile?48:68);
-    const dx=Math.max(pad-p.x,Math.min(0,width-pad-p.x));
-    el.style.transform='translate3d('+p.x+'px,'+p.y+'px,0)';
-    el.lastElementChild.style.marginLeft=dx+'px';
-    el.classList.toggle('above',above);
-  }
+let queued=false;
+addEventListener('scroll',()=>{
+  if(!queued)requestAnimationFrame(()=>{render();queued=false});
+  queued=true;
+},{passive:true});
+function travel(key,instant=false){
+  const panel=cases.find(c=>c.dataset.view===key);
+  const stop=panel?stops[1]:stops.find(s=>s.id===key);
+  if(!stop)return;
+  if(stop===stops[1])expand(panel||null);
+  measure();
+  const target=panel||stop;
+  if(!target.id)target.tabIndex=-1;
+  target.focus({preventScroll:true});
+  scrollTo({top:target.getBoundingClientRect().top+scrollY-topSpace,behavior:instant||still()?'instant':'smooth'});
 }
-function berth(i){
-  const {x,y,size}=coords[i];
-  let a=Math.atan2(cy-y,cx-x);
-  const above=buttons[i].classList.contains('above');
-  if((above && Math.sin(a)<-.35)||(!above && Math.sin(a)>.35))a=x<cx?0:Math.PI;
-  const r=size/2+(mobile?24:Math.min(46,unit*.05));
-  return {x:x+Math.cos(a)*r,y:y+Math.sin(a)*r,a:a+Math.PI};
+function visit(key){
+  if(location.hash!=='#'+key)history.pushState(null,'','#'+key);
+  travel(key);
 }
-let craft;
-function drawShip(now){
-  const target=berth(index);
-  if(!trip||still()){craft=target;trip=null}
-  else{
-    const raw=Math.min(1,(now-trip.start)/1150),t=raw*raw*(3-2*raw),u=1-t;
-    const {x,y,bx,by}=trip;
-    const dx=u*(bx-x)+t*(target.x-bx),dy=u*(by-y)+t*(target.y-by);
-    let a=Math.atan2(dy,dx);
-    const ease=Math.max(0,(raw-.78)/.22);
-    a+=Math.atan2(Math.sin(target.a-a),Math.cos(target.a-a))*ease;
-    craft={x:u*u*x+2*u*t*bx+t*t*target.x,y:u*u*y+2*u*t*by+t*t*target.y,a};
-    if(raw===1)trip=null;
-  }
-  ship.classList.toggle('flying',!!trip);
-  ship.style.transform='translate3d('+craft.x+'px,'+craft.y+'px,0) translate(-73%,-50%) rotate('+craft.a+'rad)';
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');
+  if(!a||a.hash==='#main'||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();visit(a.hash.slice(1));
+});
+buttons.forEach((b,i)=>b.onclick=()=>visit(stops[i].id));
+function move(dir){
+  const next=stops[active+dir];
+  if(next)visit(next.id);
 }
-function highlight(){
-  buttons.forEach((b,i)=>b.classList.toggle('current',i===index));
-  select('#position').textContent=(trip?'Flying to ':'Orbiting ')+names[index];
-}
-function fly(i){
-  if(busy||dialog.open)return;
-  index=(i+5)%5;
-  const end=berth(index),x=craft.x,y=craft.y;
-  const dx=end.x-x,dy=end.y-y;
-  const sign=(dx*(cy-y)-dy*(cx-x))>0?1:-1;
-  const bx=(x+end.x)/2+dy*sign*.44,by=(y+end.y)/2-dx*sign*.44;
-  trip={start:performance.now(),x,y,bx:Math.max(30,Math.min(width-30,bx)),by:Math.max(58,Math.min(height-58,by))};
-  drawShip(trip.start);highlight();
-}
-function frame(now){
-  const dt=Math.min(100,now-last);
-  if(dt>=24&&!dialog.open&&!busy&&!document.hidden){
-    last=now;
-    if(!still()&&!hover){clock+=dt/1000;place()}
-    const moving=!!trip;
-    if(moving||!still())drawShip(now);
-    if(moving&&!trip)highlight();
-  }
-  requestAnimationFrame(frame);
-}
-layout();drawShip(last);highlight();system.classList.add('ready');requestAnimationFrame(frame);
-let resizeTimer;
+select('#prev').onclick=()=>move(-1);
+select('#next').onclick=()=>move(1);
+addEventListener('keydown',e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey||e.target.closest('select,input,textarea,.window'))return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}
+  if(e.key==='Escape'&&expanded&&active===1)visit('projects');
+});
+addEventListener('popstate',()=>travel(location.hash.slice(1)||'home',true));
+new ResizeObserver(measure).observe(select('main'));
+let timer;
 addEventListener('resize',()=>{
-  layout();drawShip(performance.now());
-  clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{
-    if(!worker)paint({layers,skyOnly:true,...dims()});
-    else worker.postMessage({skyOnly:true,...dims(),layers:[]});
+  measure();
+  clearTimeout(timer);
+  timer=setTimeout(()=>{
+    if(worker)worker.postMessage({skyOnly:true,...dims()});
+    else paint({layers,skyOnly:true,...dims()});
   },180);
 });
-let wheel=0,lastWheel=0,lock=0;
-addEventListener('wheel',e=>{
-  if(dialog.open||busy||e.ctrlKey||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;
-  const now=performance.now();
-  if(now-lastWheel>180)wheel=0;
-  lastWheel=now;
-  if(now<lock)return;
-  wheel+=e.deltaY*(e.deltaMode?40:1);
-  if(Math.abs(wheel)>=32){fly(index+Math.sign(wheel));wheel=0;lock=now+1150}
-},{passive:true});
-let swipe,ignoreUntil=0;
-select('#map').addEventListener('touchstart',e=>{swipe=e.touches[0]},{passive:true});
-select('#map').addEventListener('touchend',e=>{
-  if(!swipe)return;
-  const dx=swipe.clientX-e.changedTouches[0].clientX,dy=swipe.clientY-e.changedTouches[0].clientY;
-  if(Math.max(Math.abs(dx),Math.abs(dy))>38){
-    ignoreUntil=performance.now()+400;
-    fly(index+Math.sign(Math.abs(dx)>Math.abs(dy)?dx:dy));
-  }
-  swipe=null;
-},{passive:true});
-select('#next').onclick=()=>fly(index+1);
-select('#prev').onclick=()=>fly(index-1);
-addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&busy){animation?.cancel();return}
-  if(dialog.open||busy||e.altKey||e.metaKey||e.ctrlKey)return;
-  if(['ArrowDown','ArrowRight','ArrowUp','ArrowLeft'].includes(e.key)){
-    e.preventDefault();fly(index+(['ArrowDown','ArrowRight'].includes(e.key)?1:-1));buttons[index].focus({preventScroll:true});
-  }
-});
-buttons.forEach((b,i)=>{
-  b.onpointerenter=e=>hover=e.pointerType==="mouse";b.onpointerleave=()=>hover=false;
-  b.onclick=()=>{if(performance.now()>ignoreUntil)go(i)};
-});
-function zoom(i,reverse=false){
-  const p=coords[i],scale=Math.max(width,height)*1.7/p.size;
-  const frames=[{transform:'none',opacity:1},{transform:'translate('+(cx-p.x)+'px,'+(height/2-p.y)+'px) scale('+scale+')',opacity:1,offset:.91},{transform:'translate('+(cx-p.x)+'px,'+(height/2-p.y)+'px) scale('+(scale*1.15)+')',opacity:0}];
-  system.style.transformOrigin=p.x+'px '+p.y+'px';
-  animation=system.animate(frames,{duration:reverse?530:890,easing:reverse?'ease-in-out':'cubic-bezier(.61,.04,.77,.48)',direction:reverse?'reverse':'normal',fill:'both'});
-  return animation.finished;
-}
-function display(i){
-  activeModel?.stop();activeModel=null;
-  sections.forEach((s,j)=>s.hidden=j!==i);
-  const current=sections[i];
-  entered=i;
-  select('#screenTitle').textContent=names[index]+' / '+titles[i];
-  dialog.style.setProperty('--accent',document.documentElement.classList.contains('light')?'#593795':colors[i]);
-  if(!dialog.open)dialog.showModal();
-  if(current.querySelector('.model')){
-    if(!simulations.has(i))simulations.set(i,initModels(current));
-    activeModel=simulations.get(i);activeModel.start();
-  }
-  dialog.scrollTop=0;select('#return').focus({preventScroll:true});
-  document.title=titles[i]+' · Amit Sunil Chavan';
-}
-async function go(i,push=true){
-  if(busy||i<0)return;
-  const target=i>4?0:i;
-  if(!dialog.open){
-    index=target;trip=null;highlight();busy=true;
-    document.body.classList.add('zooming');
-    if(!still()){
-      try{await zoom(index)}catch{busy=false;document.body.classList.remove('zooming');return}
-    }
-  }
-  const inside=dialog.open;
-  display(i);
-  if(push)history[inside?'replaceState':'pushState']({section:true},'','#'+paths[i]);
-  animation?.cancel();animation=null;
-  document.body.classList.remove('zooming');busy=false;
-}
-async function leave(){
-  if(!dialog.open||busy)return;
-  busy=true;activeModel?.stop();activeModel=null;entered=-1;
-  dialog.close();document.title='Amit Sunil Chavan — Java Backend Developer';
-  document.body.classList.add('zooming');drawShip(performance.now());
-  if(!still()){try{await zoom(index,true)}catch{}}
-  animation?.cancel();animation=null;
-  document.body.classList.remove('zooming');busy=false;
-  buttons[index].focus({preventScroll:true});hover=false;
-}
-function back(){
-  if(history.state?.section)history.back();
-  else{history.replaceState(null,'',location.pathname);leave()}
-}
-select('#return').onclick=select('#close').onclick=back;
-dialog.oncancel=e=>{e.preventDefault();back()};
-dialog.onclick=e=>{
-  const link=e.target.closest('a[href^="#"]');if(!link)return;
-  const i=paths.indexOf(link.hash.slice(1));if(i>=0){e.preventDefault();go(i)}
-};
-function route(){
-  const i=paths.indexOf(location.hash.slice(1));
-  if(i<0)leave();
-  else if(i!==entered)go(i,false);
-}
-addEventListener('popstate',route);
-if(paths.includes(location.hash.slice(1))){
-  const i=paths.indexOf(location.hash.slice(1));index=i>4?0:i;highlight();display(i);
-}
+measure();
+system.classList.add('ready');
+if(location.hash)travel(location.hash.slice(1),true);
 }
