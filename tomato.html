@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tomato Live Dispatch · Amit Sunil Chavan — Java Backend Developer</title>
+<meta name="description" content="Java backend developer in Pune. Explore Amit Chavan’s work on real-time order dispatch, payment processing and crop water budgets.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%23081010' rx='10'/%3E%3Cpath d='M16 13 6 24l10 11m16-22 10 11-10 11M28 9 20 39' fill='none' stroke='%23b99aff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=4">
+<script defer src="script.js?v=4"></script>
+</head>
+<body id="top" class="sub project" data-world="0">
+<a class="skip" href="#main">Skip to content</a>
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="code" viewBox="0 0 24 24"><path d="m6 6-5 6 5 6M18 6l5 6-5 6M15 3 9 21"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a8 8 0 0 0 11 11Z"/></symbol>
+<symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.4.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.6 8c-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.4 1.3a12 12 0 0 1 6 0c2.3-1.6 3.3-1.3 3.3-1.3.6 1.7.2 3 .1 3.3a4.7 4.7 0 0 1 1.2 3.3c0 4.7-2.8 5.7-5.5 6 .5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 0"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a class="brand" href="index.html" aria-label="AC. Amit Chavan, home"><svg class="icon"><use href="#code"/></svg> AC<span>.</span></a>
+<nav id="nav" aria-label="Main"><a href="projects.html">Projects</a><a href="experience.html">Experience</a><a href="skills.html">Skills</a><a href="about.html">About</a></nav>
+<div class="actions"><button id="motion" aria-label="Pause animation">Ⅱ</button><button id="theme" aria-label="Switch to light mode"><svg class="icon"><use href="#sun"/></svg></button><a class="contact" href="contact.html">Get in touch <span>↗</span></a><button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu">☰</button></div>
+</div></header>
+<main id="main"><div class="deep g0"><div class="wrap stage"><div class="description"><a class="back" href="projects.html">← Project worlds</a>
+<div><small>01 / Real-time dispatch</small><h1>Tomato Live Dispatch</h1>
+<p>When several orders are ready at once, how do you offer each to a nearby rider without exceeding that rider’s capacity?</p>
+<div class="links"><a href="https://tomato-live-amit26.eastasia.cloudapp.azure.com/ui/">Live demo ↗</a><a href="https://github.com/amitchavan26/tomato-live-dispatch">Source code ↗</a></div></div><div class="lab"><small>Dispatch simulation</small><p id="status" aria-live="polite">A rider is ready for a delivery.</p><button id="dispatch">Start delivery</button><button id="reset">Reset</button></div></div>
+ <div class="window"><canvas class="model" data-model="0" width="780" height="620" aria-hidden="true"></canvas><div class="turn"><button id="left" aria-label="Rotate left">↶</button> Drag to rotate <button id="right" aria-label="Rotate right">↷</button></div></div></div>
+ <section class="wrap study"><h2>Architecture<em>.</em></h2><article id="tomato">
+<figure>
+<svg id="flow" class="paused" viewBox="0 0 600 456" role="img" aria-label="Tomato Live. An order reaches the API, enters Redis Streams, gets offered to the nearest eligible rider, then goes to live tracking after acceptance.">
+<defs>
+<pattern id="grid" width="80" height="44" patternUnits="userSpaceOnUse"><path d="M0 0 80 44M80 0 0 44" stroke="currentColor" opacity=".13" fill="none"/></pattern>
+<radialGradient id="fade"><stop offset=".5" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+<mask id="mask"><ellipse cx="300" cy="225" rx="340" ry="275" fill="url(#fade)"/></mask>
+<linearGradient id="tile" x2="1" y2=".5"><stop stop-color="var(--face)"/><stop offset="1" stop-color="var(--base)"/></linearGradient>
+<g id="pad" stroke-linejoin="round">
+<path d="M-68 0v13L0 50l68-37V0" fill="var(--base)" stroke-opacity=".65"/>
+<path d="M-68 0 0-37 68 0 0 37Z" fill="url(#tile)" stroke-width="1.6"/>
+<path d="M-54 0 0-29 54 0 0 29Z" stroke-dasharray="3 4" opacity=".55"/>
+<path d="M0 37v13M42 23v7m6-10v7m6-10v7"/></g>
+<path id="route" d="M99 177 292 76 502 186 305 291 108 395"/>
+</defs>
+<rect width="600" height="456" fill="url(#grid)" mask="url(#mask)"/>
+<g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+<use href="#route" opacity=".16" stroke-width="9"/>
+<use href="#route" stroke-width="2" stroke-dasharray="5 7"/>
+<use href="#route" class="pulse" stroke-width="5" stroke-dasharray="19 883"/>
+<path d="m186 126 12 1-6 10m198-14 6 10-12 1m24 94-6 10 12 1M202 337l-6 10 12 1" stroke-width="3"/>
+<g transform="translate(99 177)"><use href="#pad"/><g class="object"><path d="M-28-52 0-67 28-52v34L0-3l-28-15Z"/><path d="M-28-52 0-37l28-15M0-37v34M-14-60l28 15v12"/></g></g>
+<g transform="translate(292 76)"><use href="#pad"/><g class="object"><rect x="-31" y="-60" width="62" height="23" rx="5"/><rect x="-31" y="-30" width="62" height="23" rx="5"/><path d="M-21-48h2m6 0h2m21 0h11m-42 30h2m6 0h2m21 0h11" stroke-width="4"/></g></g>
+<g transform="translate(502 186)"><use href="#pad"/><g class="object"><path d="M-37-22 0-40 37-22 0-4Z"/><path d="M-37-38 0-56 37-38 0-20Z"/><path d="M-37-54 0-72 37-54 0-36Z"/><path d="m-14-54 12-6 15 6-12 6Z" fill="currentColor"/></g></g>
+<g transform="translate(305 291)"><use href="#pad"/><g class="object"><circle cx="-23" cy="-14" r="11"/><circle cx="25" cy="-14" r="11"/><path d="M-35-20v-13h31l9 13h8l6-19h-8m14 25-9-25M-21-14H6M-8-37l6-17 16 8M-36-51h19v15h-19Z"/><circle cx="2" cy="-65" r="9"/></g></g>
+<g transform="translate(108 395)"><use href="#pad"/><g class="object"><path d="M0-5Q-26-33-26-47a26 26 0 0 1 52 0Q26-33 0-5Z"/><circle cy="-47" r="9"/><circle class="ping" cy="-47" r="34" fill="none"/></g></g>
+</g>
+<g class="labels"><text x="99" y="253">Order</text><text x="292" y="155">API</text><text x="502" y="263">Redis queue</text><text x="305" y="369">Nearest rider</text><text x="275" y="419">Live tracking</text></g>
+</svg>
+<figcaption>Tomato Live / Dispatch flow</figcaption></figure><details open><summary>Dispatch decision</summary><p>The worker finds nearby riders in Redis before locking database rows. Inside the transaction, it checks active orders and pending offers again. That keeps the Redis lookup outside the lock while protecting the rider’s remaining capacity.</p>
+<p class="stack">Java 21 · Spring Boot · PostgreSQL · Redis GEO, Streams &amp; Lua · JWT · SSE · Testcontainers</p></details>
+</article></section>
+ <footer class="wrap"><a href="index.html#projects">← Universe</a><a href="foodie.html">FoodieFlow →</a></footer></div></main></body></html>
