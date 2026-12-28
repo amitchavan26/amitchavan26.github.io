@@ -4,6 +4,14 @@ My developer portfolio highlights how I approach backend problems in Java and Sp
 
 [GitHub](https://github.com/amitchavan26) · [LinkedIn](https://www.linkedin.com/in/amit-chavan-360638361/) · [Email](mailto:amitsunilchavan@gmail.com)
 
+[Explore the live portfolio](https://amitchavan26.dev/)
+
+## Explore three worlds
+
+Drag the planet or focus it and use the arrow keys to rotate it. The previous and next buttons switch between the ringed planet, volcanic world and ocean world. Select the project name between the buttons to visit its case study.
+
+Follow the animated dispatch route, replay a sample payment confirmation or adjust water supply against demand. These examples run entirely in the browser. They do not submit orders or contact payment services.
+
 ## Featured projects
 
 | Project | Engineering focus |
@@ -18,7 +26,7 @@ The site uses HTML, CSS and vanilla JavaScript. No build step or package install
 
 - `index.html` contains the portfolio content and the animated SVG dispatch diagram.
 - `styles.css` defines both themes, responsive layouts and keyboard focus styles.
-- `script.js` handles the saved theme, mobile navigation, animation controls, architecture diagrams and document list.
+- `script.js` renders the rotating globes with procedural textures and projected orbits on Canvas. It also handles the saved theme, mobile navigation, animation controls, architecture diagrams and document list.
 - `assets/docs/` holds optional public PDFs. The empty placeholder keeps this folder in Git.
 
 The animation starts paused when the visitor prefers reduced motion. Each case study has a keyboard-accessible disclosure for its engineering decision.
@@ -35,7 +43,7 @@ On macOS or Linux, use `python3 -m http.server 8000`. Open [localhost:8000](http
 
 ## Publish on GitHub Pages
 
-Keep the three site files in the repository root on the `main` branch. In **Settings → Pages**, select **Deploy from a branch**, choose **main** and **/ (root)**, then save. For the repository `amitchavan26/amitchavan26.github.io`, the expected address after deployment is `https://amitchavan26.github.io/`.
+Keep the three site files in the repository root on the `main` branch. In **Settings → Pages**, select **Deploy from a branch**, choose **main** and **/ (root)**, then save. For the repository `amitchavan26/amitchavan26.github.io`, the `CNAME` file keeps the custom domain `amitchavan26.dev` configured.
 
 ## Add a résumé or supporting document
 
