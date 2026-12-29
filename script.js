@@ -199,12 +199,11 @@ document.querySelectorAll('.diagram').forEach(diagram => {
 // Example path: 'assets/docs/codec-offer-letter.pdf'. Empty entries stay hidden.
 const documents = [
   {group:'Resume', file:''}, // assets/docs/resume.pdf
-  {group:'Internships', title:'Java Internship Offer Letter', issuer:'Codec Technologies', date:'', file:''}, // assets/docs/codec-offer-letter.pdf
-  {group:'Internships', title:'Java Internship Completion Certificate', issuer:'Codec Technologies', date:'', file:''}, // assets/docs/codec-completion.pdf
-  {group:'Internships', title:'Cloud Internship Offer Letter', issuer:'Acmegrade', date:'', file:''}, // assets/docs/acmegrade-offer-letter.pdf
-  {group:'Internships', title:'Cloud Internship Completion Certificate', issuer:'Acmegrade', date:'', file:''}, // assets/docs/acmegrade-completion.pdf
-  {group:'Certifications', title:'Java Certificate', issuer:'', date:'', file:''}, // assets/docs/java-certificate.pdf
-  {group:'Certifications', title:'Flutter Certificate', issuer:'', date:'', file:''} // assets/docs/flutter-certificate.pdf
+  {group:'Internships', title:'Java Developer Internship Certificate', issuer:'Codec Technologies Pvt. Ltd.', date:'6 Feb – 8 Mar 2026', file:'assets/docs/codec-completion.pdf'},
+  {group:'Internships', title:'Cloud Computing Training Completion', issuer:'Acmegrade', date:'10 Sep – 10 Oct 2024', file:'assets/docs/acmegrade-completion.pdf'},
+  {group:'Certifications', title:'Mobile Application Development in Flutter', issuer:'Incubators by Core2web', date:'30 Nov 2025', file:'assets/docs/flutter-certificate.pdf'},
+  {group:'Certifications', title:'Young Turks 2025 — Certificate of Merit', issuer:'Naukri Campus', date:'29 Sep 2025', file:'assets/docs/young-turks.pdf'},
+  {group:'Certifications', title:'Java Language Course', issuer:'Core2web', date:'1 Sep 2025', file:'assets/docs/java-certificate.pdf'}
 ];
 
 // Check just the header. Some static hosts return an HTML error page with status 200.
@@ -261,7 +260,17 @@ async function renderDocuments() {
     }
   }
 }
-if(select('#documents'))renderDocuments();
+// Resolve document heights before jumping to Contact. Only validated PDFs get a link.
+let docReady;
+function loadDocuments(){return docReady??=renderDocuments()}
+const documentObserver=new IntersectionObserver(entries=>{
+  if(entries.some(e=>e.isIntersecting)){
+    documentObserver.disconnect();
+    loadDocuments();
+  }
+},{rootMargin:'100% 0px'});
+documentObserver.observe(select('#about'));
+if(documents.some(doc=>doc.group==='Resume'&&doc.file))loadDocuments();
 
 // Small, local demonstrations. No order, payment or farm data leaves the page.
 if(select('#skill')){
@@ -563,7 +572,11 @@ addEventListener('scroll',()=>{
   if(!queued)requestAnimationFrame(()=>{render();queued=false});
   queued=true;
 },{passive:true});
-function travel(key,instant=false){
+async function travel(key,instant=false){
+  if(key==='contact'){
+    await loadDocuments();
+    if(location.hash!=='#contact')return;
+  }
   const panel=cases.find(c=>c.dataset.view===key);
   const stop=panel?stops[1]:stops.find(s=>s.id===key);
   if(!stop)return;
