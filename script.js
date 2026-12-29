@@ -3,7 +3,7 @@
 if(typeof document==='undefined'){
   let sky;self.onmessage=({data})=>{if(data.skyOnly)data.layers=[sky];else sky=data.layers[0];paint(data)};
 }else start();
-function paint({layers,w,h,skyOnly}){
+function paint({layers,w,h,skyOnly,focus=0}){
   const tau=2*Math.PI, clamp=x=>Math.max(0,Math.min(1,x));
   let seed=819;
   const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
@@ -51,8 +51,7 @@ function paint({layers,w,h,skyOnly}){
       g.beginPath();g.arc(x,y,r*.82,0,tau);g.fill();
     }
   }
-  sky(layers[0]);
-  if(skyOnly)return;
+  if(skyOnly){sky(layers[0]);return}
   function ball(canvas,kind){
     const g=canvas.getContext('2d'),W=canvas.width,C=W/2;
     const r=kind===0?C/2.4:kind===4?C/2.5:C/2;
@@ -128,7 +127,28 @@ function paint({layers,w,h,skyOnly}){
     if(kind===4)rings(true);
     if(kind===0)glow(g,C-r*.26,C-r*.35,r*1.12,'255,221,88',.42);
   }
-  layers.slice(1).forEach((layer,i)=>ball(layer,i));
+  // Yield between draws so the browser can present the three visible textures
+  // before sky noise and full-resolution detail finish on the worker.
+  const visible=[focus,(focus+1)%6,(focus+5)%6];
+  const sizes=layers.slice(1).map(c=>c.width);
+  const jobs=visible.map(i=>()=> {
+    const canvas=layers[i+1];
+    canvas.width=canvas.height=144;
+    ball(canvas,i);
+  });
+  jobs.push(()=>sky(layers[0]));
+  for(const i of new Set([...visible,0,1,2,3,4,5])){
+    jobs.push(()=>{
+      const canvas=layers[i+1];
+      canvas.width=canvas.height=sizes[i];
+      ball(canvas,i);
+    });
+  }
+  function next(){
+    jobs.shift()();
+    if(jobs.length)setTimeout(next,0);
+  }
+  next();
 }
 function start(){
 const select = selector => document.querySelector(selector);
@@ -460,7 +480,9 @@ const ship=select('.craft'), system=select('#system');
 const still=()=>document.body.classList.contains('still');
 const layers=[select('#sky'),...buttons.map(b=>b.querySelector('canvas'))];
 let worker;
-const dims=()=>({w:Math.min(2300,innerWidth),h:Math.min(1500,system.clientHeight)});
+const first=location.hash.slice(1);
+const focus=['tomato','foodie','jal'].includes(first)?1:Math.max(0,stops.findIndex(s=>s.id===first));
+const dims=()=>({focus,w:Math.min(2300,innerWidth),h:Math.min(1500,innerHeight)});
 if(location.protocol!=='file:'&&layers[0].transferControlToOffscreen&&typeof Worker!=='undefined'){
   worker=new Worker(document.currentScript.src);
   const transfers=layers.map(l=>l.transferControlToOffscreen());
