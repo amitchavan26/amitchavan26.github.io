@@ -64,6 +64,14 @@
 <p>When several orders are ready at once, how do you offer each to a nearby rider without exceeding that rider’s capacity?</p>
 <div class="links"><a href="https://tomato-live-amit26.eastasia.cloudapp.azure.com/ui/">Live demo ↗</a><a href="https://github.com/amitchavan26/tomato-live-dispatch">Source code ↗</a></div></div><div class="lab"><small>Dispatch simulation</small><p class="status" aria-live="polite">A rider is ready for a delivery.</p><button id="dispatch">Start delivery</button><button class="reset">Reset</button></div></div>
  <div class="window"><canvas class="model" data-model="0" width="780" height="620" aria-hidden="true"></canvas><div class="turn"><button class="left" aria-label="Rotate left">↶</button> Drag to rotate <button class="right" aria-label="Rotate right">↷</button></div></div></div>
+ <section class="study contention" aria-labelledby="slotTitle">
+ <div><small>Simulation</small><h3 id="slotTitle">Two orders, one slot</h3>
+ <p>Both orders find the same rider. The database lets one transaction at a time check the rider’s capacity.</p>
+ <div class="lab"><p id="raceStatus" aria-live="polite"></p>
+ <button id="race">Start simulation</button><button id="raceReset" aria-label="Reset two orders simulation">Reset</button></div></div>
+ <figure><canvas id="slots" width="1200" height="460" role="img" aria-label="Two orders travel from the API through Redis to a database lock. A reserves the final slot. B looks for another rider."></canvas>
+ <figcaption>Free slots = capacity − active orders − valid pending offers</figcaption></figure>
+ </section>
  <section class="study"><h2>Architecture<em>.</em></h2><article >
 <figure>
 <svg id="flow" class="paused" viewBox="0 0 600 456" role="img" aria-label="Tomato Live. An order reaches the API, enters Redis Streams, gets offered to the nearest eligible rider, then goes to live tracking after acceptance.">

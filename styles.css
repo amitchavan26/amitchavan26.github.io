@@ -208,3 +208,8 @@ nav{transform:translateY(var(--extra))}
   .intro .hint{display:none}
   .intro h1{font-size:clamp(32px,7svh,48px)}
 }
+.contention{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:4%;align-items:center}
+.contention figure{background:var(--base);padding:16px;border:1px solid var(--line);border-radius:20px}
+#slots{display:block;width:100%;height:auto}
+#raceStatus{min-height:4.5em;font-size:16px}
+@media(max-width:760px){.contention{grid-template-columns:100%;gap:12px}.contention figure{padding:8px}}

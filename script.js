@@ -609,4 +609,86 @@ addEventListener('resize',()=>{
 measure();
 system.classList.add('ready');
 if(location.hash)travel(location.hash.slice(1),true);
+
+// Illustrates DispatchService.dispatchOrder, with A acquiring the rider lock first.
+function setupSlotDemo(){
+  const canvas=select('#slots'), g=canvas.getContext('2d');
+  const toggle=select('#race'), status=select('#raceStatus');
+  const stages=[
+    'Orders A and B are ready. One rider has one free slot.',
+    'Both orders enter the API.',
+    'Redis finds the same nearby rider for both orders.',
+    'A locks the rider row in PostgreSQL. B waits.',
+    'A creates a pending offer and releases the lock. B can now check the rider.',
+    'B finds no free slot after counting A’s pending offer. It looks for another rider.'
+  ];
+  let step=0,progress=0,handle=0,previous=0;
+  function draw(){
+    const theme=getComputedStyle(canvas);
+    const ink=theme.color, muted=theme.getPropertyValue('--muted'), accent=theme.getPropertyValue('--accent');
+    const narrow=canvas.clientWidth<500;
+    const w=narrow?316:600,h=narrow?218:230;
+    if(canvas.width!==w*2){canvas.width=w*2;canvas.height=h*2}
+    g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,w,h);
+    g.textAlign='center';g.textBaseline='middle';
+    const col=[18,w*.22,w*.43,w*.66,w-37];
+    g.font=(narrow?'12':'15')+'px monospace';
+    ['API','Redis','DB lock','Rider'].forEach((label,i)=>{
+      g.fillStyle=ink;g.fillText(label,col[i+1],22);
+      g.fillStyle=theme.getPropertyValue('--line');g.fillRect(col[i+1]-1,42,2,128);
+    });
+    // One pending offer reserves a slot before the rider accepts.
+    const pending=step>=4?1:0;
+    const free=1-pending;
+    const yA=76,yB=138;
+    const a=[[col[0],yA],[col[1],yA],[col[2],yA],[col[3],yA],[col[4],yA],[col[4],yA]];
+    const b=[[col[0],yB],[col[1],yB],[col[2],yB],[col[3]-26,yB],[col[3],yB],[col[4],177]];
+    function packet(path,label,color){
+      const [x,y]=path[step], [toX,toY]=path[Math.min(step+1,5)];
+      const t=progress*progress*(3-2*progress);
+      const px=x+(toX-x)*t,py=y+(toY-y)*t;
+      g.beginPath();g.moveTo(...path[0]);
+      for(let i=1;i<=step;i++)g.lineTo(...path[i]);
+      g.lineTo(px,py);g.strokeStyle=color;g.lineWidth=2;g.stroke();
+      g.beginPath();g.arc(px,py,14,0,Math.PI*2);g.fillStyle=color;g.fill();
+      g.fillStyle=theme.getPropertyValue('--bg');g.fillText(label,px,py);
+    }
+    packet(a,'A',accent);packet(b,'B',ink);
+    g.fillStyle=accent;g.fillText(free?'1 free':'Offer A',col[4],49);
+    g.fillStyle=muted;
+    if(step===3)g.fillText('Waiting',col[3]-26,168);
+    if(step===5)g.fillText('Next rider →',w-63,205);
+    else g.fillText(free+' free  ·  '+pending+' pending',w/2,198);
+  }
+  function label(){
+    status.textContent=stages[step];
+    toggle.textContent=step===5?'Replay':still()?'Next step':handle?'Pause':step||progress?'Resume':'Start simulation';
+  }
+  function halt(){
+    cancelAnimationFrame(handle);handle=previous=0;label();
+  }
+  function tick(now){
+    if(still()||expanded!==canvas.closest('.panel')){halt();return}
+    if(previous)progress+=Math.min(100,now-previous)/1450;
+    previous=now;
+    if(progress>=1){step++;progress=0;label()}
+    draw();
+    if(step===5)halt();else handle=requestAnimationFrame(tick);
+  }
+  function reset(){step=progress=0;halt();draw()}
+  toggle.onclick=()=>{
+    if(handle){halt();return}
+    if(step===5)reset();
+    if(still()){step++;progress=0;draw()}
+    else handle=requestAnimationFrame(tick);
+    label();
+  };
+  select('#raceReset').onclick=reset;
+  motion.addEventListener('click',halt);
+  reduced.addEventListener('change',halt);
+  theme.addEventListener('click',draw);
+  new ResizeObserver(draw).observe(canvas);
+  reset();
+}
+setupSlotDemo();
 }
