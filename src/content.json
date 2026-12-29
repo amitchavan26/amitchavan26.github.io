@@ -1,0 +1,214 @@
+{
+  "title": "Amit Chavan | Java Backend Developer in Pune",
+  "description": "Explore Amit Chavan’s Java and Spring Boot projects, including driver dispatch, repeat-safe order APIs and a personal task manager. Based in Pune, graduating in 2027.",
+  "sections": [
+    "Hero",
+    "About",
+    "Skills",
+    "Projects",
+    "Other work",
+    "Experience",
+    "Education",
+    "Contact"
+  ],
+  "hero": {
+    "intro": "Final-year IT student · Pune, India · Class of 2027",
+    "name": "Amit Chavan",
+    "role": "Java Backend Developer",
+    "lead": "I build APIs for situations where timing matters, like two orders competing for the same driver or a customer tapping “Place order” twice.",
+    "goal": "I’m looking for my first full-time role in Java backend development or software engineering.",
+    "buttons": [
+      {
+        "label": "Explore my projects",
+        "href": "#projects"
+      },
+      {
+        "label": "Get in touch",
+        "href": "#contact"
+      }
+    ]
+  },
+  "about": [
+    "I started with Java and object-oriented programming. Building a desktop property manager taught me how to separate the interface from the code that stores data. Working on delivery systems got me interested in what happens when several requests reach the same database at once.",
+    "One question I like to ask is “What must stay true if this request runs twice?” In FoodieFlow, a driver should only be assigned once. In Tomato Live, a retry should return the order the customer already placed. Those are the kinds of rules I want my code and tests to make clear."
+  ],
+  "skills": {
+    "groups": [
+      {
+        "label": "Languages",
+        "items": [
+          "Java",
+          "JavaScript",
+          "SQL",
+          "TypeScript",
+          "C"
+        ]
+      },
+      {
+        "label": "Backend",
+        "items": [
+          "Spring Boot",
+          "Spring Security",
+          "Spring Data JPA",
+          "REST APIs",
+          "Node.js",
+          "Express"
+        ]
+      },
+      {
+        "label": "Data",
+        "items": [
+          "PostgreSQL",
+          "PostGIS",
+          "MongoDB",
+          "Firebase Firestore"
+        ]
+      },
+      {
+        "label": "Interfaces",
+        "items": [
+          "React",
+          "Next.js",
+          "JavaFX",
+          "HTML",
+          "CSS"
+        ]
+      },
+      {
+        "label": "Testing and tools",
+        "items": [
+          "JUnit",
+          "MockMvc",
+          "Git",
+          "Docker",
+          "GitHub Actions"
+        ]
+      }
+    ],
+    "exploring": {
+      "label": "Currently exploring",
+      "body": "How database locks, transaction boundaries and retries affect the reliability of Java services."
+    }
+  },
+  "projects": [
+    {
+      "title": "FoodieFlow",
+      "type": "Food delivery marketplace · Personal project",
+      "question": "How do you assign a nearby driver when several orders are ready at the same time?",
+      "body": "I built a delivery workflow that searches for nearby drivers with PostGIS and assigns an available driver inside a database transaction.",
+      "stack": [
+        "Java 21",
+        "Spring Boot",
+        "PostgreSQL",
+        "PostGIS",
+        "Next.js"
+      ],
+      "detail": "How assignment works",
+      "source": {
+        "label": "View FoodieFlow on GitHub",
+        "href": "https://github.com/amitchavan26/foodieflow-saas"
+      },
+      "more": [
+        "The query ranks eligible drivers by distance. If another transaction has locked a driver’s row, the query skips it and considers the next candidate. The service also checks that the order is still ready before assigning the driver.",
+        "I added integration tests for competing requests, including two orders trying to claim one driver. The key question is whether the second order stays available for a later assignment."
+      ]
+    },
+    {
+      "title": "Tomato Live",
+      "type": "Order dispatch and tracking · Hiring-challenge build",
+      "question": "What happens when a customer places an order, loses the connection and tries again?",
+      "body": "I built an order API that recognises a repeated request and returns the original order. The same backend handles rider offers and live order tracking.",
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "PostgreSQL",
+        "Redis Streams"
+      ],
+      "detail": "How retries work",
+      "source": {
+        "label": "View Tomato Live on GitHub",
+        "href": "https://github.com/amitchavan26/tomato-live-dispatch"
+      },
+      "more": [
+        "The client sends an Idempotency-Key with the order. The service looks up that key for the signed-in customer. If the request matches, it reuses the existing order. If the customer sends different order details with the same key, the API returns a conflict.",
+        "On the dispatch side, I added checks for duplicate queue messages and simultaneous rider responses. The goal is to keep repeated work from creating extra offers or exceeding a rider’s capacity."
+      ]
+    },
+    {
+      "title": "TaskFlow",
+      "type": "Personal task manager",
+      "question": "A task list needs a simple privacy rule. Only the person who owns a task should be able to read or change it.",
+      "body": "I built an Express API for creating, organising, updating and deleting tasks, with a vanilla JavaScript interface that calls the API directly.",
+      "stack": [
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Vanilla JavaScript"
+      ],
+      "detail": "How tasks stay separate",
+      "source": {
+        "label": "View TaskFlow on GitHub",
+        "href": "https://github.com/amitchavan26/ADBMS_project"
+      },
+      "more": [
+        "The server gets the user ID from the authenticated request. When someone opens, edits or deletes a task, the database query checks both the task ID and the owner. The summary view also uses the signed-in user’s records."
+      ]
+    }
+  ],
+  "other": [
+    {
+      "label": "JalKrishi AI",
+      "href": "https://github.com/amitchavan26/jalkrishi-ai",
+      "body": "Final-year project, team of four. We built a crop-planning tool that compares farm water supplies with crop needs. I documented the system architecture, API flow and radiation units used in the water calculations."
+    },
+    {
+      "label": "AccomMate2",
+      "href": "https://github.com/amitchavan26/AccomMate2",
+      "body": "I built a JavaFX desktop application for managing properties and bookings, with Firebase Firestore for property records."
+    }
+  ],
+  "experience": {
+    "role": "Java Developer Intern",
+    "company": "Codec Technologies",
+    "date": "February–March 2026",
+    "body": "I developed backend logic in Java, using object-oriented programming to organise related functionality into modules."
+  },
+  "education": {
+    "degree": "B.E. in Information Technology",
+    "school": "Smt. Kashibai Navale College of Engineering, Pune",
+    "university": "Savitribai Phule Pune University",
+    "graduation": "Expected graduation 2027",
+    "cgpa": "CGPA 8.77",
+    "training": {
+      "title": "Training and achievements",
+      "items": [
+        "Mobile Application Development in Flutter · Incubators by Core2Web · November 2025",
+        "96.34 percentile · Naukri Campus Young Turks · September 2025",
+        "Java Language Course · Core2Web · September 2025",
+        "Cloud Computing Training · Acmegrade · September–October 2024"
+      ]
+    }
+  },
+  "contact": {
+    "title": "Have a Java or software engineering opening for a 2027 graduate?",
+    "body": "I’d be happy to walk you through a project and explain the decisions behind it."
+  },
+  "links": [
+    {
+      "label": "amitchavan0425@gmail.com",
+      "href": "mailto:amitchavan0425@gmail.com"
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/amitchavan26"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/amit-chavan-360638361/"
+    }
+  ],
+  "footer": {
+    "symbol": "©",
+    "name": "Amit Chavan"
+  }
+}
