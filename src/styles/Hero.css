@@ -1,0 +1,33 @@
+.hero { background: radial-gradient(ellipse 39% 68% at 75% 52%,#10315390,transparent) }
+.intro { display: grid; grid-template-columns: 54% 46%; padding-block: clamp(64px,7vw,112px); align-items: center }
+.eyebrow { color: #b7c7d7; gap: 12px; font-size: 14px; font-weight: 600 }
+.eyebrow:before { content: ''; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 0 5px #65f1d414 }
+h1 { margin: 24px 0 6px; font-size: clamp(52px,7.45vw,99px); letter-spacing: -.073em }
+.role { font-size: clamp(28px,3.35vw,46px); font-weight: 550; margin-bottom: 27px }
+.intro p { font-size: 18px; max-width: 53ch }
+.intro p+p { font-size: 16px; margin-top: 13px; max-width: 54ch }
+.actions { margin-top: 34px; gap: 14px }
+.actions a { min-height: 52px; padding: 10px 21px; font-size: 15px; gap: 8px }
+.actions .primary { background: var(--accent); color: #041b1b; border-color: transparent }
+.primary:hover { background: #a0ffe8 }
+.resume-tools { margin-top:18px; font-size:14px; color:var(--accent) }
+
+@media (max-width: 960px) {
+  .intro p { font-size: 16px }
+  .actions a { padding: 10px 12px; font-size: 14px }
+}
+
+@media (max-width: 760px) {
+  .intro { grid-template-columns: 1fr }
+  .intro { padding-block: 54px 12px }
+  .hero { background: radial-gradient(ellipse 65% 30% at 50% 77%,#10315390,transparent) }
+  .eyebrow { font-size: clamp(11px,3.22vw,14px); gap: 9px }
+  h1 { font-size: clamp(43px,14.1vw,78px); margin-top: 20px }
+  .role { font-size: clamp(22px,6.85vw,36px); margin-bottom: 22px }
+  .actions { gap: 9px; margin-top: 26px; flex-wrap: wrap }
+  .actions a { min-height: 48px; font-size: clamp(12px,3.5vw,15px); gap: 3px; justify-content: center; flex: 1 0 auto; padding: 9px }
+}
+
+@media(max-width:400px) {
+  .resume-tools { gap:12px; font-size:13px }
+}

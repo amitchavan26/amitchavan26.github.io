@@ -132,7 +132,11 @@
       "more": [
         "The client sends an Idempotency-Key with the order. The service looks up that key for the signed-in customer. If the request matches, it reuses the existing order. If the customer sends different order details with the same key, the API returns a conflict.",
         "On the dispatch side, I added checks for duplicate queue messages and simultaneous rider responses. The goal is to keep repeated work from creating extra offers or exceeding a rider’s capacity."
-      ]
+      ],
+      "demo": {
+        "label": "Live demo",
+        "href": "https://tomato-live-amit26.eastasia.cloudapp.azure.com/ui/"
+      }
     },
     {
       "title": "TaskFlow",
@@ -195,6 +199,10 @@
   },
   "links": [
     {
+      "label": "7249790425",
+      "href": "tel:+917249790425"
+    },
+    {
       "label": "amitchavan0425@gmail.com",
       "href": "mailto:amitchavan0425@gmail.com"
     },
@@ -210,5 +218,49 @@
   "footer": {
     "symbol": "©",
     "name": "Amit Chavan"
+  },
+  "resume": {
+    "title": "Résumé",
+    "view": "View résumé",
+    "download": "Download résumé",
+    "image": "./documents/resume.png",
+    "file": "./documents/Amit-Chavan-Resume.pdf"
+  },
+  "documents": {
+    "heading": "Certifications",
+    "view": "View certificate",
+    "close": "Close",
+    "items": [
+      {
+        "title": "Java Developer Internship",
+        "issuer": "Codec Technologies",
+        "date": "March 2026",
+        "image": "./documents/codec.jpg"
+      },
+      {
+        "title": "Mobile Application Development in Flutter",
+        "issuer": "Incubators by Core2Web",
+        "date": "November 2025",
+        "image": "./documents/flutter.jpg"
+      },
+      {
+        "title": "Young Turks · 96.34 percentile",
+        "issuer": "Naukri Campus",
+        "date": "September 2025",
+        "image": "./documents/young-turks.jpg"
+      },
+      {
+        "title": "Java Language Course",
+        "issuer": "Core2Web",
+        "date": "September 2025",
+        "image": "./documents/java.jpg"
+      },
+      {
+        "title": "Cloud Computing Training",
+        "issuer": "Acmegrade",
+        "date": "October 2024",
+        "image": "./documents/acmegrade.jpg"
+      }
+    ]
   }
 }

@@ -1,0 +1,6 @@
+.other { font-size: 26px }
+.row { padding: 22px 0 }
+
+@media (max-width: 760px) {
+  .row { gap: 8px }
+}

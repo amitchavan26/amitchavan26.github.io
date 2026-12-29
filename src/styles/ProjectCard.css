@@ -1,0 +1,14 @@
+.question { color: #edf4ff; font-weight: 650 }
+ul { padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 24px 0 }
+li { padding: 4px 9px; border-radius: 5px; background: #1a293e; color: #c5daf2; font-size: 12px }
+details { border-block: 1px solid var(--line); margin-bottom: 19px }
+summary { cursor: pointer; padding: 16px 0; font-weight: 700 }
+details p:last-child { margin-bottom: 18px }
+.live { display:block; margin-top:12px }
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .project-card { transition: transform 180ms ease-out }
+  .project-card:hover {
+    transform: perspective(1400px) rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg));
+  }
+}

@@ -1,0 +1,16 @@
+nav { height: 80px; gap: 36px; font-size: 14px; color: #c9d3e1 }
+.brand { margin-right: auto; gap: 10px; color: white; font: 700 21px var(--display); letter-spacing: -.04em }
+
+@media (max-width: 760px) {
+  nav { height: 68px; gap: 18px; font-size: 13px }
+  .brand { font-size: 17px; gap: 6px }
+  .brand svg { width: 25px }
+  .external { display: none }
+}
+
+@media (max-width: 400px) {
+  nav { gap: 10px; font-size: 12px; white-space: nowrap }
+  nav a { padding-block: 11px }
+  .brand { font-size: 15px; gap: 4px }
+  .brand svg { width: 20px }
+}

@@ -1,0 +1,2 @@
+.info ul { display: grid; margin: 0; gap: 10px }
+.info li { font-size: inherit; padding: 0; background: none; color: var(--text) }

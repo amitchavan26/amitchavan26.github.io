@@ -1,4 +1,5 @@
 import React from 'react'
+import '../styles/Stack.css'
 
 const range = Array.from({length: 13}, (_, i) => i - 6)
 
@@ -38,6 +39,12 @@ export default function Stack() {
         <path d={`M0 0v${y>310?-43:43}l${x<290?106:-106} ${y>310?-57:57}`} fill="none" stroke="currentColor" strokeDasharray="4 5" opacity=".75"/>
         <circle r="10" fill="currentColor" filter="url(#glow)" opacity=".52"/><circle r="4" fill="currentColor"/>
       </g>)}
-    {[355,260,165].map((y,i)=><Plate key={i} y={y} level={i}/>)}
+    <g className="floating-plates">
+      {[355,260,165].map((y, i) => (
+        <g key={y} className="plate" style={{ '--spread': (1 - i) * 9 + 'px' }}>
+          <Plate y={y} level={i}/>
+        </g>
+      ))}
+    </g>
   </svg>
 }

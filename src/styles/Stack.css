@@ -1,0 +1,25 @@
+.stack { width: 105%; margin-left: -3%; display: block }
+
+@media (max-width: 760px) {
+  .stack { width: min(100%,400px); margin: 14px auto 0 }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .floating-plates { animation: float-stack 6s ease-in-out infinite }
+  .plate { animation: separate-plates 6s ease-in-out infinite }
+}
+
+@keyframes float-stack {
+  50% { transform: translateY(-8px) }
+}
+
+@keyframes separate-plates {
+  50% { transform: translateY(var(--spread)) }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .stack {
+    transition: transform 260ms ease-out;
+    transform: perspective(1100px) rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg));
+  }
+}
