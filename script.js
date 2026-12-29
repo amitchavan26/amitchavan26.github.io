@@ -485,12 +485,12 @@ function expand(panel){
     models.get(panel).start();
   }
 }
-const map=select('#map');
+const map=select('#map'), route=select('nav'),intro=stops[0];
 let heights=[],topSpace=0,w=0,h=0,diameter=0;
 function measure(){
   topSpace=map.offsetHeight;
   heights=stops.map(s=>s.offsetTop-topSpace);
-  w=system.clientWidth;h=system.clientHeight;
+  w=system.clientWidth;h=topSpace-route.offsetHeight;
   diameter=Math.min(w*.33,h*.60,310);
   buttons.forEach((b,i)=>b.style.setProperty('--size',diameter*[1,1,.91,1,.86,1][i]+'px'));
   render();
@@ -511,6 +511,10 @@ function render(){
     select('#prev').disabled=!current;
     select('#next').disabled=current===5;
   }
+  // Keep a constant sticky footprint so resizing the scene never moves the anchors.
+  const extra=Math.max(0,heights[1]-y);
+  map.style.setProperty('--extra',extra+'px');
+  intro.style.clipPath='inset('+Math.max(0,y)+'px 0 0)';
   if(still())pos=current;
   const cx=w/2,cy=h*.49,step=w*(w<650?.375:.355);
   buttons.forEach((b,i)=>{
@@ -519,12 +523,14 @@ function render(){
     if(distance< -3)distance+=6;
     const k=Math.min(1,Math.abs(distance));
     b.style.visibility=Math.abs(distance)>1.7?'hidden':'visible';
-    b.style.transform='translate3d('+(cx+step*distance)+'px,'+(cy+h*.153*distance*distance)+'px,0) scale('+(1-.67*k)+')';
+    const arrival=Math.max(0,1-k);
+    const zoom=still()?1:1+.19*Math.sin(arrival*Math.PI)*arrival;
+    b.style.transform='translate3d('+(cx+step*distance)+'px,'+(cy+h*.153*distance*distance)+'px,0) scale('+((1-.72*k*k)*zoom)+')';
     b.style.opacity=1-.27*k;
-    b.classList.toggle('near',k<.5);
+    b.classList.toggle('near',i===current);
   });
   const t=pos%1,arc=Math.sin(Math.PI*t);
-  const x=cx-diameter*.72+arc*step*.61;
+  const x=cx-diameter*.72+arc*step*.57;
   const py=cy+diameter*(w<650?-.27:.22)-arc*diameter*(w<650?.34:.7);
   ship.style.transform='translate3d('+x+'px,'+py+'px,0) translate(-73%,-50%) rotate('+( (w<650?18:-19)-arc*29+arc*t*96)+'deg)';
   ship.classList.toggle('flying',arc>.04);

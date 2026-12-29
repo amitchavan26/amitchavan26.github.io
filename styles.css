@@ -185,3 +185,26 @@ html{scroll-padding-top:var(--scene)}
   .tools button,.github{height:34px;min-width:34px}
 }
 @media(max-width:650px){.caption{font-size:29px;letter-spacing:1px}}
+
+/* The sky extends behind the introduction until the first planet arrives. */
+#map{overflow:visible;--extra:calc(100svh - var(--scene))}
+#system{height:calc(100% - var(--route) + var(--extra));background-color:var(--bg)}
+#orbits{height:calc(var(--scene) - var(--route))}
+nav{transform:translateY(var(--extra))}
+#sky{height:calc(100svh - var(--route));animation:starlight 55s linear alternate infinite;mask-image:linear-gradient(black 15%,#0008 55%,transparent)}
+@keyframes starlight{to{translate:-2% -2%}}
+.intro{position:relative;z-index:7;background:none;padding:10px 4% calc(var(--route) + 12px);pointer-events:none}
+.intro a{pointer-events:auto}
+.intro h1{font-size:clamp(46px,min(8vw,10svh),112px)}
+.intro .actions{margin:2svh auto}
+@media(min-width:761px){
+  #projects{padding-top:3svh}
+  .gallery .heading{font-size:clamp(36px,6svh,64px);margin-bottom:2svh}
+  .gate canvas{width:min(100%,25svh)}
+  .gate h3{font-size:clamp(20px,1.75vw,30px);margin:4px 0}
+  .gate{padding:1.5svh 18px 2svh}
+}
+@media(max-height:680px){
+  .intro .hint{display:none}
+  .intro h1{font-size:clamp(32px,7svh,48px)}
+}
