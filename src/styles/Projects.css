@@ -1,9 +1,219 @@
-.cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin: 36px 0 60px; align-items: start }
-
-@media (max-width: 960px) {
-  .cards { grid-template-columns: 1fr }
+.showcase-section {
+  padding-top: clamp(28px, 4vw, 44px);
 }
 
-@media (max-width: 760px) {
-  .cards { margin: 0 0 38px }
+.showcase-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 4vw, 52px);
+  align-items: start;
+  animation: plate-fade 280ms var(--ease);
+}
+
+@keyframes plate-fade {
+  from {
+    opacity: 0.4;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.showcase-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.showcase-right {
+  min-width: 0;
+}
+
+.sc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.sc-num {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--orange-dark);
+  padding: 2px 7px;
+  border: 1px solid var(--orange-dark);
+}
+
+.sc-type {
+  font-size: 0.72rem;
+  color: var(--navy-muted);
+}
+
+.sc-headline {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  line-height: 1.02;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+}
+
+.sc-title-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--orange-dark);
+}
+
+.sc-question {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.4;
+}
+
+.sc-body {
+  font-size: 0.94rem;
+  color: var(--navy-muted);
+  line-height: 1.62;
+}
+
+.sc-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sc-stack li {
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  border: 1px solid var(--rule-strong);
+  color: var(--navy);
+  background: var(--paper);
+}
+
+.sc-details {
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.sc-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 2px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--navy);
+  cursor: pointer;
+  list-style: none;
+}
+
+.sc-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.sc-details summary svg {
+  color: var(--orange-dark);
+  transition: transform 200ms var(--ease);
+}
+
+.sc-details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.sc-details-body {
+  padding: 0 2px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sc-details-body p {
+  font-size: 0.88rem;
+  color: var(--navy-muted);
+  line-height: 1.58;
+}
+
+.sc-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+/* Bottom numbered project switcher */
+.showcase-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 32px;
+  border-top: 1px solid var(--navy);
+  border-bottom: 1px solid var(--navy);
+}
+
+.sc-tab {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 16px 18px;
+  border: none;
+  border-right: 1px solid var(--rule);
+  background: transparent;
+  color: var(--navy-muted);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease);
+}
+
+.sc-tab:last-child {
+  border-right: none;
+}
+
+.sc-tab:hover {
+  background: var(--sandal-dark);
+  color: var(--navy);
+}
+
+.sc-tab.is-active {
+  background: var(--navy);
+  color: var(--paper);
+}
+
+.sc-tab-num {
+  font-size: 0.74rem;
+  color: var(--orange);
+  font-weight: 600;
+}
+
+.sc-tab-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+@media (max-width: 960px) {
+  .showcase-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .showcase-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .sc-tab {
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
+    padding: 13px 14px;
+  }
+
+  .sc-tab:last-child {
+    border-bottom: none;
+  }
 }

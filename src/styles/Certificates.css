@@ -1,9 +1,218 @@
-.credentials { padding-block:clamp(46px,6vw,76px); border-bottom:1px solid var(--line) }
-.credential-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr)); gap:18px; margin-top:32px }
-.credential-list article { display:flex; flex-direction:column; align-items:flex-start; padding-bottom:14px }
-.credential-list h3 { font-size:23px; line-height:1.25; margin:0 0 14px }
-.credential-list .view { margin-top:auto }
+.archive-resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 
-@media(max-width:400px) {
-  .credentials h2 { font-size:31px }
+/* Desktop split archive */
+.archive-desktop {
+  display: grid;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+  border: 1px solid var(--navy);
+  background: var(--paper);
+}
+
+.archive-list {
+  border-right: 1px solid var(--navy);
+  display: flex;
+  flex-direction: column;
+}
+
+.archive-list li {
+  border-bottom: 1px solid var(--rule);
+}
+
+.archive-list li:last-child {
+  border-bottom: none;
+}
+
+.archive-row {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 16px;
+  border: none;
+  border-left: 3px solid transparent;
+  background: transparent;
+  color: var(--navy);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 180ms var(--ease), border-color 180ms var(--ease);
+}
+
+.archive-row:hover {
+  background: var(--sandal);
+}
+
+.archive-row.is-active {
+  background: var(--navy);
+  color: var(--paper);
+  border-left-color: var(--orange);
+}
+
+.archive-num {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--orange-dark);
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+.archive-row.is-active .archive-num {
+  color: var(--orange);
+}
+
+.archive-row-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.archive-row-copy strong {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.archive-meta {
+  font-size: 0.7rem;
+  color: var(--navy-muted);
+}
+
+.archive-row.is-active .archive-meta {
+  color: rgba(245, 231, 206, 0.72);
+}
+
+.archive-viewer {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.viewer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--sandal);
+  border-bottom: 1px solid var(--navy);
+}
+
+.viewer-bar > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.viewer-title {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  color: var(--navy);
+}
+
+.viewer-sub {
+  font-size: 0.7rem;
+  color: var(--navy-muted);
+}
+
+.viewer-canvas {
+  flex: 1;
+  min-height: 380px;
+  max-height: 520px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ede0c6;
+}
+
+.viewer-canvas img {
+  max-width: 100%;
+  max-height: 480px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid var(--rule-strong);
+  background: #ffffff;
+  animation: doc-fade var(--duration-normal, 300ms) var(--ease-standard, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+@keyframes doc-fade {
+  from {
+    opacity: 0.25;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Mobile Accordion */
+.archive-mobile {
+  display: none;
+  border-top: 1px solid var(--navy);
+}
+
+.archive-accordion {
+  border-bottom: 1px solid var(--navy);
+}
+
+.archive-accordion summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 4px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--navy);
+}
+
+.archive-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.archive-accordion summary svg {
+  color: var(--orange-dark);
+  margin-top: 4px;
+  flex-shrink: 0;
+  transition: transform 200ms var(--ease);
+}
+
+.archive-accordion[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.archive-acc-body {
+  padding-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.archive-acc-body .viewer-canvas {
+  min-height: 0;
+  max-height: none;
+  padding: 10px;
+}
+
+.archive-acc-body .viewer-canvas img {
+  max-height: 420px;
+}
+
+@media (max-width: 880px) {
+  .archive-desktop {
+    display: none;
+  }
+
+  .archive-mobile {
+    display: block;
+  }
 }

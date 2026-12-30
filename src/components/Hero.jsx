@@ -1,33 +1,56 @@
 import React from 'react'
-import useTilt from '../hooks/useTilt'
 import data from '../content.json'
-import Arrow from './Arrow'
-import Stack from './Stack'
 import Preview from './Preview'
+import { IconArrowDown, IconDownload } from './Icons'
 import '../styles/Hero.css'
 
 const { hero, resume } = data
-const [explore, contact] = hero.buttons
+const [firstName, ...restName] = hero.name.split(' ')
+const lastName = restName.join(' ')
 
 export default function Hero() {
-  const tilt = useTilt(5)
-  return <section ref={tilt} className="hero" id="hero">
-    <div className="wrap intro">
-      <div>
-        <div className="eyebrow">{hero.intro}</div>
-        <h1>{hero.name}</h1>
-        <div className="role">{hero.role}</div>
-        <p>{hero.lead}</p><p>{hero.goal}</p>
-        <div className="actions">
-          <a className="primary" href={explore.href}>{explore.label} <span aria-hidden="true">↓</span></a>
-          <a href={contact.href}>{contact.label} <Arrow/></a>
+  return (
+    <section className="bp-hero" id="overview">
+      <div className="sheet">
+        <div className="hero-top-rule hero-seq hero-seq-1">
+          <span className="mono">JAVA BACKEND DEVELOPER</span>
+          <span className="mono">PUNE, INDIA / 2027</span>
         </div>
-        <div className="resume-tools">
-          <Preview item={resume} label={resume.view}/>
-          <a href={resume.file} download>{resume.download} ↓</a>
+
+        <div className="hero-main">
+          <h1 className="hero-editorial-name" aria-label={`${hero.name}.`}>
+            <span className="word-mask" aria-hidden="true">
+              <span className="word-reveal word-1">{firstName}</span>
+            </span>{' '}
+            <span className="word-mask" aria-hidden="true">
+              <span className="word-reveal word-2">{lastName}</span>
+            </span>
+            <span className="word-mask" aria-hidden="true">
+              <span className="word-reveal word-3 orange-dot">.</span>
+            </span>
+          </h1>
+
+          <div className="hero-sub-grid">
+            <p className="hero-statement hero-seq hero-seq-2">
+              I build APIs that handle retries and competing requests.
+            </p>
+            <div className="hero-brief hero-seq hero-seq-3">
+              <p>{hero.goal}</p>
+              <div className="hero-actions">
+                <a className="bp-btn bp-btn-primary" href="#projects">
+                  <span>Inspect systems</span>
+                  <IconArrowDown size={14} />
+                </a>
+                <Preview item={resume} label="Resume" className="bp-btn" />
+                <a className="bp-link" href={resume.file} download>
+                  <IconDownload size={13} />
+                  <span>PDF</span>
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      <Stack/>
-    </div>
-  </section>
+    </section>
+  )
 }

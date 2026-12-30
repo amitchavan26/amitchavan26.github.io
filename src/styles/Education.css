@@ -1,2 +1,69 @@
-.info ul { display: grid; margin: 0; gap: 10px }
-.info li { font-size: inherit; padding: 0; background: none; color: var(--text) }
+.edu-ledger {
+  border-top: 2px solid var(--navy);
+  border-bottom: 1px solid var(--navy);
+  padding-block: 22px;
+  background: var(--paper);
+  padding-inline: 22px;
+}
+
+.edu-kicker {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--orange-dark);
+  margin-bottom: 10px;
+}
+
+.edu-degree {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.55rem;
+  line-height: 1.15;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.edu-school {
+  font-size: 0.94rem;
+  color: var(--navy);
+  margin-bottom: 2px;
+}
+
+.edu-univ {
+  font-size: 0.86rem;
+  color: var(--navy-muted);
+  margin-bottom: 20px;
+}
+
+.edu-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  padding-block: 14px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 12px;
+}
+
+.edu-label {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--navy-muted);
+}
+
+.edu-value {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--orange-dark);
+  line-height: 1.1;
+}
+
+.edu-grad {
+  font-size: 0.74rem;
+  color: var(--navy-muted);
+}

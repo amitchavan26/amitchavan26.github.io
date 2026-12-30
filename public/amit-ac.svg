@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 800" width="1240" height="800" fill="none">
+  <defs>
+    <clipPath id="c-open">
+      <path d="M520 40H1220V262H990V538H1220V770H520Z"/>
+    </clipPath>
+    <clipPath id="c-gap">
+      <path d="M620 40H1220V770H620L668 532L708 532L660 220Z"/>
+    </clipPath>
+  </defs>
+  <!-- Letter A (upper & left legs) -->
+  <path fill="#F5E7CE" d="M342 74H470L640 436H508L409 224L224 732H48Z"/>
+  <!-- Letter A (lower right leg below orange bar) -->
+  <path fill="#F5E7CE" d="M506 539H638L702 732H594Z"/>
+  <!-- Letter C (with clean architectural gap beside A and right opening) -->
+  <path
+    fill="#F5E7CE"
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    clip-path="url(#c-open)"
+    d="M876 62C689 62 538 214 538 402C538 590 689 742 876 742C1063 742 1214 590 1214 402C1214 214 1063 62 876 62ZM876 196C990 196 1082 288 1082 402C1082 516 990 608 876 608C762 608 670 516 670 402C670 288 762 196 876 196Z"
+  />
+  <!-- White/navy separation cutout along A right edge so C doesn't touch A -->
+  <!-- Exact orange rising trading line -->
+  <path fill="#FF7626" d="M310 441H711L831 345 917 390 1025 296H1179L913 472 835 433 708 530 269 534Z"/>
+</svg>

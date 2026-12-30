@@ -1,50 +1,68 @@
 import React from 'react'
+import { TechGlyph } from './Icons'
 import '../styles/Stack.css'
 
-const range = Array.from({length: 13}, (_, i) => i - 6)
-
-function Plate({ y, level }) {
-  const color = ['#5687ff', '#32baff', '#51f7de'][level]
-  return <g transform={`translate(290 ${y})`} color={color}>
-    {[16,12,8,4,0].map(d => <rect key={d} transform={`translate(0 ${d}) scale(1 .54) rotate(45)`}
-      x="-141" y="-141" width="282" height="282" rx="26" fill={d ? '#102743' : 'url(#glass)'}
-      stroke="currentColor" strokeOpacity={d === 16 || !d ? .95 : .18} strokeWidth="2"/>)}
-    <g transform="scale(1 .54) rotate(45)" stroke="currentColor" fill="none">
-      <rect x="-130" y="-130" width="260" height="260" rx="20" opacity=".48"/>
-      {range.map(n => <path key={n} opacity=".16" d={`M-121 ${n*18}h242 M${n*18} -121v242`}/>)}
-      <rect x="-101" y="-101" width="202" height="202" rx="12" strokeDasharray="5 7" opacity=".6"/>
-    </g>
-    <path d="M-180 15  -12 106Q0 112 12 106L180 15" stroke="currentColor" strokeWidth="5" filter="url(#glow)" fill="none"/>
-    {[0,1,2].map(n=><circle key={n} cx={120+n*10} cy={53-n*5.4} r="2.6" fill="currentColor"/>)}
-    {level === 2 && <g transform="scale(1 .63) rotate(-28)" strokeLinejoin="round" strokeLinecap="round">
-      {[true,false].map(blur=><path key={String(blur)} d="M-39 -37 -82 0 -39 37 M39 -37 82 0 39 37 M17 -55 -17 55"
-        stroke={blur ? color : '#bcfff7'} strokeWidth={blur ? 20 : 12} fill="none" filter={blur ? 'url(#glow)' : undefined}/>)}
-    </g>}
-  </g>
-}
+const ORBIT_BADGES = [
+  { label: 'Java', pos: 'badge-tl' },
+  { label: 'Spring Boot', pos: 'badge-tr' },
+  { label: 'PostgreSQL', pos: 'badge-ml' },
+  { label: 'Redis', pos: 'badge-mr' },
+  { label: 'React', pos: 'badge-bl' },
+  { label: 'Docker', pos: 'badge-br' },
+]
 
 export default function Stack() {
-  return <svg className="stack" viewBox="0 0 580 530" aria-hidden="true">
-    <defs>
-      <linearGradient id="glass" x2="1" y2="1">
-        <stop stopColor="#24618a"/><stop offset=".46" stopColor="#102642"/><stop offset="1" stopColor="#10556b"/>
-      </linearGradient>
-      <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>
-    </defs>
-    <g transform="translate(290 315) scale(1 .54) rotate(45)" stroke="#498abd" opacity=".22">
-      {range.map(n=><path key={n} d={`M-260 ${n*36}h520 M${n*36} -260v520`}/>)}
-    </g>
-    {[[43,198],[75,345],[508,120],[532,326],[163,77],[418,446],[126,456]].map(([x,y],i)=>
-      <g key={x} transform={`translate(${x} ${y})`} color={i%2 ? '#589cff':'#4feede'}>
-        <path d={`M0 0v${y>310?-43:43}l${x<290?106:-106} ${y>310?-57:57}`} fill="none" stroke="currentColor" strokeDasharray="4 5" opacity=".75"/>
-        <circle r="10" fill="currentColor" filter="url(#glow)" opacity=".52"/><circle r="4" fill="currentColor"/>
-      </g>)}
-    <g className="floating-plates">
-      {[355,260,165].map((y, i) => (
-        <g key={y} className="plate" style={{ '--spread': (1 - i) * 9 + 'px' }}>
-          <Plate y={y} level={i}/>
-        </g>
-      ))}
-    </g>
-  </svg>
+  return (
+    <div className="portrait-stage">
+      <div className="portrait-tilt">
+        {/* Thin orange & navy orbital SVG rings */}
+        <svg className="orbit-rings" viewBox="0 0 500 500" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="portrait-orbit-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#FF8533" stopOpacity="0.85" />
+              <stop offset="50%" stopColor="#29445F" stopOpacity="0.45" />
+              <stop offset="100%" stopColor="#E8D5B7" stopOpacity="0.55" />
+            </linearGradient>
+          </defs>
+          <circle cx="250" cy="250" r="228" stroke="#29445F" strokeWidth="1" strokeDasharray="5 9" opacity="0.65" />
+          <ellipse cx="250" cy="250" rx="224" ry="188" transform="rotate(-18 250 250)" stroke="url(#portrait-orbit-grad)" strokeWidth="1.4" />
+          <ellipse cx="250" cy="250" rx="194" ry="222" transform="rotate(22 250 250)" stroke="#29445F" strokeWidth="1" opacity="0.55" />
+
+          {/* Small orbital accent nodes */}
+          <circle cx="46" cy="210" r="4" fill="#FF8533" />
+          <circle cx="448" cy="176" r="3.5" fill="#E8D5B7" />
+          <circle cx="388" cy="442" r="4" fill="#FF8533" />
+          <circle cx="112" cy="72" r="3" fill="#E8D5B7" />
+        </svg>
+
+        {/* Circular architectural portrait frame */}
+        <div className="portrait-frame">
+          <img
+            src="./images/amit-portrait.jpg"
+            alt="Amit Chavan, Java Backend Developer"
+            width="320"
+            height="320"
+            className="portrait-img"
+            decoding="async"
+            fetchPriority="high"
+          />
+        </div>
+
+        {/* Floating technology badges positioned outside the face */}
+        {ORBIT_BADGES.map((badge, idx) => (
+          <div
+            key={badge.label}
+            className={`orbit-pill ${badge.pos}`}
+            style={{ animationDelay: `${idx * 0.55}s` }}
+            aria-hidden="true"
+          >
+            <span className="orbit-pill-icon">
+              <TechGlyph name={badge.label} size={14} />
+            </span>
+            <span className="mono">{badge.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
 }

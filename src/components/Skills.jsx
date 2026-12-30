@@ -1,17 +1,56 @@
 import React from 'react'
 import data from '../content.json'
+import useReveal from '../hooks/useReveal'
 import '../styles/Skills.css'
 
-const { sections, skills } = data
+const { skills } = data
+
+const CATEGORY_LABELS = {
+  Data: 'Databases',
+  Interfaces: 'Frontend',
+  'Testing and tools': 'Testing & Tools',
+}
+
+const CORE_HIGHLIGHT = new Set(['Java', 'Spring Boot', 'SQL', 'PostgreSQL'])
 
 export default function Skills() {
-  return <section className="wrap split info" id="skills">
-    <h2>{sections[2]}</h2>
-    <div>
-      {skills.groups.map(group => <p key={group.label}>
-        <strong>{group.label}</strong> — {group.items.join(', ')}
-      </p>)}
-      <p><strong>{skills.exploring.label}</strong> — {skills.exploring.body}</p>
-    </div>
-  </section>
+  const [ref, visible] = useReveal()
+
+  return (
+    <section ref={ref} className={`bp-section reveal${visible ? '' : ' is-hidden'}`} id="skills">
+      <div className="sheet">
+        <div className="bp-section-head">
+          <div>
+            <span className="bp-index">04 · Engineering Index</span>
+            <h2 className="bp-title">Technical skills</h2>
+          </div>
+          <p className="bp-note">
+            No arbitrary percentages or ratings. Items marked in orange denote primary backend focus.
+          </p>
+        </div>
+
+        <ol className="skills-ledger">
+          {skills.groups.map((group, idx) => {
+            const label = CATEGORY_LABELS[group.label] || group.label
+            return (
+              <li key={group.label} className="skill-row">
+                <span className="skill-row-num mono">0{idx + 1}</span>
+                <h3 className="skill-row-cat">{label}</h3>
+                <ul className="skill-row-items">
+                  {group.items.map((tech) => (
+                    <li
+                      key={tech}
+                      className={`mono skill-item${CORE_HIGHLIGHT.has(tech) ? ' is-core' : ''}`}
+                    >
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            )
+          })}
+        </ol>
+      </div>
+    </section>
+  )
 }

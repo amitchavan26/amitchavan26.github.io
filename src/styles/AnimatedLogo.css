@@ -1,0 +1,145 @@
+.animated-ac-logo {
+  display: block;
+  height: auto;
+  overflow: visible;
+  flex-shrink: 0;
+  transition: transform var(--duration-normal, 300ms) var(--ease-standard, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.ac-logo-desktop {
+  width: 60px;
+}
+
+.ac-logo-tablet {
+  width: 52px;
+}
+
+.ac-logo-mobile {
+  width: 44px;
+}
+
+/* Hover scale on desktop pointer devices */
+@media (hover: hover) and (pointer: fine) {
+  .sidebar-brand:hover .animated-ac-logo,
+  .mobile-brand:hover .animated-ac-logo {
+    transform: scale(1.05);
+  }
+}
+
+/* Initial mask state */
+.ac-mask-stroke {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 0;
+}
+
+.ac-letters {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ac-endpoint-pulse {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.4);
+  pointer-events: none;
+}
+
+/* Stage A: Letters reveal (0-450ms) */
+.animated-ac-logo.phase-idle .ac-letters {
+  opacity: 0;
+  transform: translateY(5px) scale(0.96);
+}
+
+.animated-ac-logo.phase-idle .ac-mask-stroke {
+  stroke-dashoffset: 1000;
+}
+
+.animated-ac-logo.phase-drawing .ac-letters {
+  animation: ac-letter-in 450ms var(--ease-standard, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+/* Stage B: Orange trading line draws left-to-right (300-1700ms) */
+.animated-ac-logo.phase-drawing .ac-mask-stroke {
+  stroke-dashoffset: 1000;
+  animation: ac-draw-line 1400ms var(--ease-precise, cubic-bezier(0.4, 0, 0.2, 1)) 300ms forwards;
+}
+
+/* Stage D: Single subtle endpoint completion pulse (1700-2100ms) */
+.animated-ac-logo.phase-drawing .ac-endpoint-pulse {
+  animation: ac-endpoint-pulse 420ms var(--ease-standard, cubic-bezier(0.22, 1, 0.36, 1)) 1680ms both;
+}
+
+/* Hover replay (800ms, orange line only; letters stay stationary) */
+.animated-ac-logo.is-replaying .ac-mask-stroke {
+  stroke-dashoffset: 1000;
+  animation: ac-draw-line 800ms var(--ease-precise, cubic-bezier(0.4, 0, 0.2, 1)) forwards;
+}
+
+.animated-ac-logo.is-replaying .ac-orange-fill {
+  filter: brightness(1.08);
+}
+
+@keyframes ac-letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ac-draw-line {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ac-endpoint-pulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  45% {
+    opacity: 0.55;
+    transform: scale(1.25);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+/* Reduced Motion: show final logo immediately */
+@media (prefers-reduced-motion: reduce) {
+  .animated-ac-logo,
+  .animated-ac-logo .ac-letters,
+  .animated-ac-logo .ac-mask-stroke,
+  .animated-ac-logo .ac-endpoint-pulse {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .animated-ac-logo .ac-letters {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .animated-ac-logo .ac-mask-stroke {
+    stroke-dashoffset: 0 !important;
+  }
+
+  .animated-ac-logo .ac-endpoint-pulse {
+    opacity: 0 !important;
+  }
+
+  .sidebar-brand:hover .animated-ac-logo,
+  .mobile-brand:hover .animated-ac-logo {
+    transform: none !important;
+  }
+}

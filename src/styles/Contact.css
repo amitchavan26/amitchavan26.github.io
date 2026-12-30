@@ -1,2 +1,117 @@
-.contact-links { display: flex; gap: 14px 24px; flex-wrap: wrap; margin-top: 24px; overflow-wrap: anywhere }
-.contact-links { color: var(--accent) }
+.bp-contact {
+  background: var(--navy);
+  color: var(--sandal);
+  padding-block: clamp(56px, 8vw, 96px) 36px;
+  border-top: 2px solid var(--orange);
+}
+
+.contact-kicker {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 14px;
+}
+
+.contact-editorial {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 5.4vw, 4.1rem);
+  line-height: 1.02;
+  color: var(--paper);
+  max-width: 16ch;
+  margin-bottom: 18px;
+}
+
+.contact-lead {
+  font-size: 1rem;
+  color: rgba(245, 231, 206, 0.78);
+  max-width: 52ch;
+  margin-bottom: 36px;
+}
+
+.contact-directory {
+  border-top: 1px solid var(--rule-light);
+  margin-bottom: 44px;
+}
+
+.contact-directory li {
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.contact-directory a {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 20px;
+  padding-block: 16px;
+  color: var(--sandal);
+  transition: color 180ms var(--ease), padding-left 180ms var(--ease);
+}
+
+.contact-directory a:hover {
+  color: var(--paper);
+  padding-left: 8px;
+}
+
+.dir-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(245, 231, 206, 0.58);
+}
+
+.dir-value {
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.dir-arrow {
+  color: var(--orange);
+  display: inline-flex;
+}
+
+.contact-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule-light);
+}
+
+.contact-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.74rem;
+  color: rgba(245, 231, 206, 0.7);
+}
+
+.contact-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sandal);
+  padding: 6px 12px;
+  border: 1px solid var(--rule-light);
+}
+
+.contact-top:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+@media (max-width: 560px) {
+  .contact-directory a {
+    grid-template-columns: 78px minmax(0, 1fr) auto;
+    gap: 8px 12px;
+  }
+}

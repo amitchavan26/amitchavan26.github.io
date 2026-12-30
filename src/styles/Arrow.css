@@ -1,1 +1,10 @@
-.arrow { vertical-align: -2px; margin-left: 4px }
+.arrow {
+  display: inline-block;
+  flex-shrink: 0;
+  transition: transform 200ms var(--ease);
+}
+
+a:hover .arrow,
+button:hover .arrow {
+  transform: translate(2px, -2px);
+}
