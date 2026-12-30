@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import data from '../content.json'
 import { IconClose, IconDownload } from './Icons'
 import '../styles/Preview.css'
@@ -8,10 +8,12 @@ const { documents } = data
 export default function Preview({ item, label, className = 'bp-btn bp-btn-sm' }) {
   const modalRef = useRef(null)
   const triggerRef = useRef(null)
+  const [zoom, setZoom] = useState(1)
 
   const openModal = () => {
     const dialog = modalRef.current
     if (!dialog) return
+    setZoom(1)
     document.body.classList.add('modal-open')
     dialog.showModal()
   }
@@ -22,10 +24,15 @@ export default function Preview({ item, label, className = 'bp-btn bp-btn-sm' })
     dialog.close()
   }
 
+  const zoomIn = () => setZoom((z) => Math.min(2.5, Number((z + 0.25).toFixed(2))))
+  const zoomOut = () => setZoom((z) => Math.max(0.75, Number((z - 0.25).toFixed(2))))
+  const zoomReset = () => setZoom(1)
+
   useEffect(() => {
     const dialog = modalRef.current
     if (!dialog) return
     const handleClose = () => {
+      setZoom(1)
       document.body.classList.remove('modal-open')
       if (triggerRef.current) triggerRef.current.focus()
     }
@@ -66,10 +73,38 @@ export default function Preview({ item, label, className = 'bp-btn bp-btn-sm' })
               )}
             </div>
             <div className="preview-head-actions">
+              <div className="zoom-controls" role="group" aria-label="Document zoom controls">
+                <button
+                  type="button"
+                  className="zoom-btn mono"
+                  onClick={zoomOut}
+                  disabled={zoom <= 0.75}
+                  aria-label="Zoom out"
+                >
+                  −
+                </button>
+                <button
+                  type="button"
+                  className="zoom-btn zoom-readout mono"
+                  onClick={zoomReset}
+                  aria-label="Reset zoom to 100 percent"
+                >
+                  {Math.round(zoom * 100)}%
+                </button>
+                <button
+                  type="button"
+                  className="zoom-btn mono"
+                  onClick={zoomIn}
+                  disabled={zoom >= 2.5}
+                  aria-label="Zoom in"
+                >
+                  +
+                </button>
+              </div>
               {item.file && (
                 <a className="bp-btn bp-btn-primary bp-btn-sm" href={item.file} download>
                   <IconDownload size={13} />
-                  <span>Download PDF</span>
+                  <span>PDF</span>
                 </a>
               )}
               <button
@@ -85,7 +120,15 @@ export default function Preview({ item, label, className = 'bp-btn bp-btn-sm' })
           </div>
 
           <div className="preview-body">
-            <img src={item.image} alt={item.title} loading="lazy" />
+            <img
+              src={item.image}
+              alt={item.title}
+              loading="lazy"
+              style={{
+                width: zoom === 1 ? 'auto' : `${zoom * 100}%`,
+                maxWidth: zoom === 1 ? '100%' : 'none',
+              }}
+            />
           </div>
         </div>
       </dialog>

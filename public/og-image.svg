@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#081C30"/>
+  <!-- Subtle blueprint grid -->
+  <defs>
+    <pattern id="bp" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#F5E7CE" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bp)"/>
+  <rect x="40" y="40" width="1120" height="550" fill="none" stroke="#F5E7CE" stroke-opacity="0.24" stroke-width="1.5"/>
+  <!-- Orange corner marks -->
+  <path d="M40 76V40H76 M1124 40H1160V76 M40 554V590H76 M1124 590H1160V554" fill="none" stroke="#FF7626" stroke-width="3"/>
+  <!-- AC mark -->
+  <g transform="translate(88 92) scale(0.115)">
+    <path fill="#F5E7CE" d="M342 74H470L640 436H508L409 224L224 732H48Z"/>
+    <path fill="#F5E7CE" d="M506 539H638L702 732H594Z"/>
+    <path fill="#F5E7CE" fill-rule="evenodd" clip-rule="evenodd" d="M876 62C689 62 538 214 538 402C538 590 689 742 876 742C1063 742 1214 590 1214 402C1214 214 1063 62 876 62ZM876 196C990 196 1082 288 1082 402C1082 516 990 608 876 608C762 608 670 516 670 402C670 288 762 196 876 196Z"/>
+    <path fill="#FF7626" d="M310 441H711L831 345 917 390 1025 296H1179L913 472 835 433 708 530 269 534Z"/>
+  </g>
+  <text x="248" y="138" fill="#FF7626" font-family="monospace" font-size="22" font-weight="600" letter-spacing="3">PORTFOLIO · PUNE, INDIA · 2027</text>
+  <text x="88" y="316" fill="#F5E7CE" font-family="Georgia, serif" font-size="112">Amit Chavan<tspan fill="#FF7626">.</tspan></text>
+  <text x="88" y="392" fill="#F5E7CE" fill-opacity="0.88" font-family="sans-serif" font-size="40" font-weight="500">Java Backend Developer</text>
+  <text x="88" y="458" fill="#F5E7CE" fill-opacity="0.68" font-family="monospace" font-size="24">Java 21 · Spring Boot · PostgreSQL · Redis · Docker</text>
+  <line x1="88" y1="506" x2="1112" y2="506" stroke="#FF7626" stroke-width="2" stroke-opacity="0.7"/>
+  <text x="88" y="548" fill="#F5E7CE" fill-opacity="0.7" font-family="monospace" font-size="22">amitchavan26.dev</text>
+</svg>

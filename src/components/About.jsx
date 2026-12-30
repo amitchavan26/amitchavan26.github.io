@@ -13,8 +13,8 @@ export default function About() {
       <div className="sheet">
         <div className="bp-section-head">
           <div>
-            <span className="bp-index">03 · Editorial Profile</span>
-            <h2 className="bp-title">About Amit</h2>
+            <span className="bp-index">03 · About Me</span>
+            <h2 className="bp-title">About me</h2>
           </div>
           <p className="bp-note">
             B.E. Information Technology · SKNCOE, Pune · Class of 2027

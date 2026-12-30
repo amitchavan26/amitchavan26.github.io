@@ -21,11 +21,11 @@ export default function Skills() {
       <div className="sheet">
         <div className="bp-section-head">
           <div>
-            <span className="bp-index">04 · Engineering Index</span>
+            <span className="bp-index">04 · Technical Skills</span>
             <h2 className="bp-title">Technical skills</h2>
           </div>
           <p className="bp-note">
-            No arbitrary percentages or ratings. Items marked in orange denote primary backend focus.
+            Highlighted technologies reflect primary Java backend development focus across featured projects.
           </p>
         </div>
 

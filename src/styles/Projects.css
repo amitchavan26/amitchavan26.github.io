@@ -147,13 +147,37 @@
   padding-top: 4px;
 }
 
-/* Bottom numbered project switcher */
+/* Numbered project switcher ABOVE the active project */
 .showcase-tabs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: 32px;
+  margin-bottom: 28px;
   border-top: 1px solid var(--navy);
   border-bottom: 1px solid var(--navy);
+}
+
+.sc-evidence {
+  padding-top: 8px;
+}
+
+.sc-evidence-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--navy-muted);
+  margin-bottom: 8px;
+}
+
+.sc-evidence-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.sc-ev-link {
+  font-size: 0.74rem;
 }
 
 .sc-tab {

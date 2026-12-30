@@ -9,7 +9,7 @@ export default function OtherWork() {
   return (
     <div className="bp-other">
       <div className="bp-other-head">
-        <span className="bp-index">Appendix · Additional Repositories</span>
+        <span className="bp-index">Other Projects</span>
       </div>
 
       <div className="bp-other-list">

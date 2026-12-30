@@ -65,8 +65,43 @@
 
 .preview-head-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+}
+
+.zoom-controls {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(245, 231, 206, 0.35);
+}
+
+.zoom-btn {
+  min-width: 32px;
+  min-height: 34px;
+  padding: 0 8px;
+  border: none;
+  background: transparent;
+  color: var(--sandal);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.zoom-btn:hover:not(:disabled) {
+  background: rgba(245, 231, 206, 0.12);
+  color: var(--orange);
+}
+
+.zoom-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.zoom-readout {
+  font-size: 0.72rem;
+  border-left: 1px solid rgba(245, 231, 206, 0.25);
+  border-right: 1px solid rgba(245, 231, 206, 0.25);
 }
 
 .preview-close {

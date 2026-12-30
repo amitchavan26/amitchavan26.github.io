@@ -17,7 +17,7 @@ export default function Certificates() {
       <div className="sheet">
         <div className="bp-section-head">
           <div>
-            <span className="bp-index">06 · Document Archive</span>
+            <span className="bp-index">06 · Certifications</span>
             <h2 className="bp-title">{documents.heading}</h2>
           </div>
           <div className="archive-resume-actions">

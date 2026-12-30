@@ -113,6 +113,27 @@
   max-width: 28ch;
 }
 
+.hero-statement-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hero-tech-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.hero-tech-strip li {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border: 1px solid var(--navy);
+  background: var(--paper);
+  color: var(--navy);
+}
+
 .hero-brief {
   display: flex;
   flex-direction: column;

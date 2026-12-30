@@ -47,6 +47,23 @@
   color: var(--navy);
   background-color: var(--sandal);
   scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+section[id],
+aside[id] {
+  scroll-margin-top: 24px;
+}
+
+@media (max-width: 980px) {
+  :root {
+    scroll-padding-top: calc(var(--mobile-bar-h) + 16px);
+  }
+
+  section[id],
+  aside[id] {
+    scroll-margin-top: calc(var(--mobile-bar-h) + 16px);
+  }
 }
 
 *, *::before, *::after {
